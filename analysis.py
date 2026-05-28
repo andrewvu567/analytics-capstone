@@ -24,7 +24,7 @@ df = pd.read_csv('Base.csv')
 #%%
 # Check fraud rate with rows with -1s removed in variables that use as an imputed value for nulls.
 imputes_df = df[(df['prev_address_months_count'] != -1) & (df['current_address_months_count'] != -1) & (df['bank_months_count'] != -1)]
-print(f'Original fraud rate: {df["fraud_bool"].mean():.3f}\nImputes removed fraud rate: {imputes_df["fraud_bool"].mean():.3f}')
+print(f'Original fraud %: {df["fraud_bool"].mean():.3f}\nImputes removed fraud rate: {imputes_df["fraud_bool"].mean():.3f}')
 # Nearly 5 times less (0.011 vs 0.002). Will just remove columns instead.
 
 cols_with_imputes = ['bank_months_count', 'prev_address_months_count', 'current_address_months_count']
